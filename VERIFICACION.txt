@@ -1,0 +1,26 @@
+VENEJUGOS 2015 - V5 NOVIEMBRE ACTUALIZADA Y OPTIMIZADA
+
+CONSOLIDACION Y PRUEBAS
+- Se procesaron los seis archivos originales actualizados. La estructura de cada archivo identifica un unico rol; se conserva compatibilidad con el formato anterior DEVOLUCIONES.xlsx.
+- Motor de consolidacion JavaScript ejecutado con los cinco XLSX leidos con openpyxl y el XLS de Modulo B con el lector local del dashboard, en Node.js 22.
+- 718 filas impresas, 488 notas: 474 completas y 14 anuladas excluidas. 474 grupos NC (691 filas monetarias) cruzados por codigo, control y fecha. No hubo notas completas excluidas por falta de cruce ni solapamiento identificado con devoluciones totales.
+- 334 parciales MV USD 11.976,0274; 72 pronto pago USD 401,645; 68 financieras USD 2.409,89. 132 notas de facturas de meses previos, con fecha original del reporte.
+- 412 notas coinciden en cantidad de venta, 50 en unidad de inventario, 12 presentan SKU de impresion ausente en NC: sin valor monetario asignado a esos SKU. Se conserva detalle impreso en cada nota y se marca en Auditoria.
+- Se comprobaron los registros no pertenecientes a la fuente Devoluciones contra el ZIP optimizado anterior: igualdad exacta de todos sus campos. 134 registros de diciembre reemplazados por 474 de noviembre.
+- 30.746 movimientos, 30.025 renglones de venta y 6.042 facturas. Bruto USD 1036404.4956; descuento USD 8608.1635; neto antes de notas USD 1027796.3930. Devoluciones USD 47958.0454.
+- Los 76 registros de devoluciones totales mantienen el criterio anterior; todos sin factura original en ventas del corte. Periodo original sin verificar para esos registros.
+- Sintaxis de consolidacion.js y dashboard.js verificada con node --check.
+- Prueba Chromium con HTML, CSS y scripts cargados en pagina de prueba: apertura de la copia comprimida, mes noviembre, 30.746 movimientos, 6.042 facturas y expansion de factura correctos.
+- Carga individual del nuevo XLSX real por selector multiple, mediante buffer del archivo: reconocido como dev, 728 filas incluyendo encabezados, sin errores JavaScript.
+- La prueba de recarga simultanea de los seis archivos por selector de rutas en Chromium no termino dentro del limite de 15/20 segundos. No se afirma que la recarga completa de la interfaz haya sido verificada; el motor si se ejecuto con los seis archivos reales y el nuevo formato individual si se verifico en el navegador.
+
+LIMITACIONES Y AUDITORIA
+- 12.863 renglones sin precio de referencia inequívoco; 59 posibles duplicados de ventas conservados; 88 movimientos B desactivar=1 conservados; 0 coincidencias exactas documento/cliente entre modulos (no excluye otros solapamientos).
+- 29 notas de pronto pago vinculadas difieren del 2% teorico; dos notas tienen comentario de 8%, incluidas por mencion de pronto pago, marcadas para revision. Se conserva importe monetario registrado sin recalcular el real a 2%.
+- 12 notas con detalle impreso incompleto en NC: no imputar monto adicional ni asumir cierre contable. 132 facturas de meses anteriores no disponibles para validar neto original. No se calcula comision salarial.
+- GitHub real, alojamiento y BCV en vivo no probados; no se ha escrito en repositorio ni publicado datos.
+
+COMPRESION
+- JSON descomprimido: 21554831 bytes; JSON optimizado: 2023440 bytes. Copia embedded equivalente, gzip+base64 sin perdida.
+- SHA-256 del informe descomprimido: e3ed1a784e2f0d89d773d4ed7fbaba2a0ebb4b9f19e4e6a49d12943834b26e36.
+- 14 archivos planos; no se incluyen Excel ni tokens.
